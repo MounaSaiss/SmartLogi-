@@ -1,0 +1,93 @@
+@startuml SDMS_ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+enum StatutColis {
+  CREE
+  COLLECTE
+  EN_STOCK
+  EN_TRANSIT
+  LIVRE
+}
+
+enum Priorite {
+  BASSE
+  NORMALE
+  HAUTE
+}
+
+class Zone {
+  - id : int
+  - nom : String
+  - code_postal : String {unique}
+}
+
+class ClientExpediteur {
+  - id : int
+  - nom : String
+  - prenom : String
+  - email : String {unique}
+  - telephone : String
+  - adresse : String
+}
+
+class Destinataire {
+  - id : int
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - adresse : String
+}
+
+class Livreur {
+  - id : int
+  - nom : String
+  - prenom : String
+  - telephone : String
+  - vehicule : String
+  - id_zone : int
+}
+
+class Colis {
+  - id : int
+  - numero_suivi : String {unique}
+  - description : String
+  - poids : Decimal
+  - statut : StatutColis
+  - priorite : Priorite
+  - ville_destination : String
+  - date_creation : DateTime
+  - chemin_preuve_livraison : String [0..1]
+  - id_client_expediteur : int
+  - id_destinataire : int
+  - id_zone : int
+  - id_livreur : int [0..1]
+}
+
+class HistoriqueLivraison {
+  - id : int
+  - id_colis : int
+  - statut : StatutColis
+  - date_changement : DateTime
+  - commentaire : String [0..1]
+}
+
+Zone "1" -- "0..*" Livreur
+Zone "1" -- "0..*" Colis
+ClientExpediteur "1" -- "0..*" Colis
+Destinataire "1" -- "0..*" Colis
+Livreur "0..1" -- "0..*" Colis
+Colis "1" *-- "0..*" HistoriqueLivraison
+
+Colis ..> StatutColis
+Colis ..> Priorite
+HistoriqueLivraison ..> StatutColis
+
+note right of Colis
+  Cycle de vie strict :
+  CREE → COLLECTE → EN_STOCK
+  → EN_TRANSIT → LIVRE
+end note
+@enduml
