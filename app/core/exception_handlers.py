@@ -1,6 +1,4 @@
 #Transform les execeptions python en responses HTTP JSON 
-
-
 from fastapi import Request
 from fastapi.responses import JSONResponse
 

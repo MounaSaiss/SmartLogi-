@@ -1,13 +1,11 @@
 #Préparation de Connexion  entre FastAPI et PostgreSQL avec SQLAIchemy 
 
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-
 from app.core.config import settings
 from app.core.base import Base
 
-#Création du moteur SQLAlchemy
+#liée en python et  SQLAlchemy
 engine = create_engine(
     settings.DATABASE_URL,
     echo=settings.DEBUG,
@@ -15,7 +13,6 @@ engine = create_engine(
 )
 #engine = Gestion de conexion entre python et postgresql
 
-#Création de la fabrique de sessions
 SessionLocal = sessionmaker(
     bind=engine,
     autocommit=False,
@@ -23,7 +20,6 @@ SessionLocal = sessionmaker(
 )
 #SESSIONLOCAL = Fabrique de sessions pour interagir avec la base de données
 
-#Dépendance pour obtenir une session DB
 def get_db():
     db = SessionLocal()
     try:

@@ -1,8 +1,6 @@
 #Enregistrement des events and errors pour faciliter débogage 
 
-
 import logging
-
 
 def setup_logging():
     logging.basicConfig(
