@@ -85,6 +85,7 @@ Colis ..> StatutColis
 Colis ..> Priorite
 HistoriqueLivraison ..> StatutColis
 
+
 note right of Colis
   Cycle de vie strict :
   CREE → COLLECTE → EN_STOCK
