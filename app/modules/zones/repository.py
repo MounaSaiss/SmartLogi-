@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 from app.modules.zones.models import Zone
 
 
+
 class ZoneRepository:
 
     def __init__(self, db: Session):

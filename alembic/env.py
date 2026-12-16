@@ -38,8 +38,6 @@ def run_migrations_offline():
     with context.begin_transaction():
         context.run_migrations()
 
-
-# Exécuter les migrations en mode Online
 def run_migrations_online():
     connectable = engine_from_config(
         config.get_section(config.config_ini_section),
@@ -56,8 +54,6 @@ def run_migrations_online():
         with context.begin_transaction():
             context.run_migrations()
 
-
-# Choisir automatiquement le mode de migration
 if context.is_offline_mode():
     run_migrations_offline()
 else:

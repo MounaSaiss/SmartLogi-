@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String
 from app.core.base import Base
 
 
+
 class Zone(Base):
     __tablename__ = "zones"
 

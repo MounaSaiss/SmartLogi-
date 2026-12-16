@@ -5,6 +5,7 @@ class ZoneCreate(BaseModel):
     code_postal: str
 
 
+
 class ZoneResponse(BaseModel):
     id: int
     nom: str

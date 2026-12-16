@@ -6,6 +6,7 @@ from app.core.exceptions import ResourceNotFoundException
 
 class ZoneServiceImpl(ZoneService):
 
+
     def __init__(self, repository: ZoneRepository):
         self.repository = repository
 

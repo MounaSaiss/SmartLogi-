@@ -26,4 +26,4 @@ def get_zone(zone_id: int, service: ZoneServiceImpl = Depends(get_zone_service))
 
 @router.post("/", response_model=ZoneResponse, status_code=201)
 def create_zone(data: ZoneCreate, service: ZoneServiceImpl = Depends(get_zone_service)):
-    return service.create_zone(data)
+    return service.create_zone(data)   
