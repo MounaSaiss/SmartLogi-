@@ -4,6 +4,7 @@ from app.core.exceptions import sdms_exception_handler, SDMSException
 from app.modules.zones.router import router  as zones_router
 from app.modules.livreurs.router import router as livreurs_router
 from app.modules.clients_expediteurs.router import router as clients_expediteurs_router
+from app.modules.destinataires.router import router as destinataires_router
 
 app = FastAPI(title="SmartLogi") #création de l'application 
 
@@ -19,3 +20,4 @@ def home():
 app.include_router(zones_router) 
 app.include_router(livreurs_router)
 app.include_router(clients_expediteurs_router)
+app.include_router(destinataires_router)
