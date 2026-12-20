@@ -7,13 +7,20 @@ from app.core.exceptions import (
     ResourceNotFoundException,
     BusinessRuleException
 )
+from app.modules.historique_statuts.models import HistoriqueStatut
 
 
 class ColisServiceImpl(ColisService):
 
-    def __init__(self, repository: ColisRepository):
+    def __init__(
+        self,
+        repository: ColisRepository,
+        historique_repository
+    ):
         self.repository = repository
-
+        self.historique_repository = historique_repository
+        
+        
     def get_all_colis(self):
         colis = self.repository.get_all()
         return [ColisMapper.to_response(c) for c in colis]
@@ -51,6 +58,16 @@ class ColisServiceImpl(ColisService):
         if transitions.get(statut_actuel) != nouveau_statut:
             raise BusinessRuleException("Transition de statut non autorisée")
 
+        ancien_statut = colis.statut
         updated_colis = self.repository.update(colis, nouveau_statut.value)
+        
+        historique = HistoriqueStatut(
+            colis_id=colis.id,
+            ancien_statut=ancien_statut,
+            nouveau_statut=nouveau_statut.value
+        )
 
+        self.historique_repository.add(historique)
+        self.repository.db.commit()
+        self.repository.db.refresh(updated_colis)
         return ColisMapper.to_response(updated_colis)
