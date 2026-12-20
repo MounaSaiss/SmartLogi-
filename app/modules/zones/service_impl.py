@@ -2,6 +2,7 @@ from app.modules.zones.service import ZoneService
 from app.modules.zones.repository import ZoneRepository
 from app.modules.zones.models import Zone
 from app.core.exceptions import ResourceNotFoundException
+from app.modules.zones.mapper import ZoneMapper
 
 
 class ZoneServiceImpl(ZoneService):
@@ -22,9 +23,5 @@ class ZoneServiceImpl(ZoneService):
         return zone
 
     def create_zone(self, zone_data):
-        zone = Zone(
-            nom=zone_data.nom,
-            code_postal=zone_data.code_postal
-        )
-
-        return self.repository.create(zone)
+        zone_entity = ZoneMapper.to_entity(zone_data)
+        return self.repository.create(zone_entity)

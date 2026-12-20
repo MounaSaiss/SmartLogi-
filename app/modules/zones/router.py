@@ -1,18 +1,11 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
 
-from app.core.database import get_db
 from app.modules.zones.schemas import ZoneCreate, ZoneResponse
-from app.modules.zones.repository import ZoneRepository
 from app.modules.zones.service_impl import ZoneServiceImpl
+from app.modules.zones.dependencies import get_zone_service
+
 
 router = APIRouter(prefix="/zones", tags=["Zones"])
-
-
-def get_zone_service(db: Session = Depends(get_db)):
-    repository = ZoneRepository(db)
-    return ZoneServiceImpl(repository)
-
 
 @router.get("/", response_model=list[ZoneResponse]) #return une list de zones 
 def get_zones(service: ZoneServiceImpl = Depends(get_zone_service)):

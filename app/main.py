@@ -1,12 +1,20 @@
 from fastapi import FastAPI
+from app.core.exceptions import sdms_exception_handler, SDMSException
 
 from app.modules.zones.router import router  as zones_router
+from app.modules.livreurs.router import router as livreurs_router
+
 app = FastAPI(title="SmartLogi") #création de l'application 
 
-# Routers
-app.include_router(zones_router)   
-
+#gestion des exceptions personnalisées
+app.add_exception_handler(SDMSException, sdms_exception_handler)
 
 @app.get("/")
 def home():
     return {"message": "SmartLogi API  running"}
+
+
+# Routers
+app.include_router(zones_router) 
+app.include_router(livreurs_router)
+

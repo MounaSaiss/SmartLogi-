@@ -9,6 +9,7 @@ from alembic import context
 from app.core.config import settings
 from app.core.base import Base
 from app.modules.zones.models import Zone
+from app.modules.livreurs.models import Livreur
 
 
 # Récupérer la configuration d'Alembic
