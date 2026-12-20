@@ -1,0 +1,24 @@
+
+from fastapi import APIRouter, Depends
+
+from app.modules.colis.schemas import ColisCreate, ColisResponse
+from app.modules.colis.service_impl import ColisServiceImpl
+from app.modules.colis.dependencies import get_colis_service
+
+
+router = APIRouter(prefix="/colis", tags=["Colis"])
+
+
+@router.get("/", response_model=list[ColisResponse])
+def get_colis(service: ColisServiceImpl = Depends(get_colis_service)):
+    return service.get_all_colis()
+
+
+@router.get("/{colis_id}", response_model=ColisResponse)
+def get_colis_by_id(colis_id: int, service: ColisServiceImpl = Depends(get_colis_service)):
+    return service.get_colis_by_id(colis_id)
+
+
+@router.post("/", response_model=ColisResponse, status_code=201)
+def create_colis(data: ColisCreate, service: ColisServiceImpl = Depends(get_colis_service)):
+    return service.create_colis(data)
