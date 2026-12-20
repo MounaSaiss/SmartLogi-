@@ -2,7 +2,11 @@
 from app.modules.colis.service import ColisService
 from app.modules.colis.repository import ColisRepository
 from app.modules.colis.mapper import ColisMapper
-from app.core.exceptions import ResourceNotFoundException
+from app.modules.colis.schemas import StatutColis
+from app.core.exceptions import (
+    ResourceNotFoundException,
+    BusinessRuleException
+)
 
 
 class ColisServiceImpl(ColisService):
@@ -26,3 +30,27 @@ class ColisServiceImpl(ColisService):
         colis = ColisMapper.to_entity(data)
         created_colis = self.repository.create(colis)
         return ColisMapper.to_response(created_colis)
+
+
+    def update_statut(self, colis_id: int, nouveau_statut: StatutColis):
+
+        colis = self.repository.get_by_id(colis_id)
+
+        if not colis:
+            raise ResourceNotFoundException("Colis introuvable", 404)
+
+        transitions = {
+            StatutColis.CREE: StatutColis.COLLECTE,
+            StatutColis.COLLECTE: StatutColis.EN_STOCK,
+            StatutColis.EN_STOCK: StatutColis.EN_TRANSIT,
+            StatutColis.EN_TRANSIT: StatutColis.LIVRE
+        }
+
+        statut_actuel = StatutColis(colis.statut)
+
+        if transitions.get(statut_actuel) != nouveau_statut:
+            raise BusinessRuleException("Transition de statut non autorisée")
+
+        updated_colis = self.repository.update(colis, nouveau_statut.value)
+
+        return ColisMapper.to_response(updated_colis)

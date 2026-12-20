@@ -21,3 +21,11 @@ class ColisRepository:
         self.db.commit()
         self.db.refresh(colis)
         return colis
+
+    def update(self, colis: Colis, nouveau_statut: str):
+        colis.statut = nouveau_statut
+
+        self.db.commit()
+        self.db.refresh(colis)
+
+        return colis

@@ -1,6 +1,8 @@
 
 from abc import ABC, abstractmethod
 
+from app.modules.colis.schemas import StatutColis
+
 
 class ColisService(ABC):
 
@@ -14,4 +16,8 @@ class ColisService(ABC):
 
     @abstractmethod
     def create_colis(self, data):
+        pass
+    
+    @abstractmethod
+    def update_statut(self, colis_id: int, nouveau_statut: StatutColis):
         pass
