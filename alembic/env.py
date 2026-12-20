@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.core.base import Base
 from app.modules.zones.models import Zone
 from app.modules.livreurs.models import Livreur
-
+from app.modules.clients_expediteurs.models import ClientExpediteur
 
 # Récupérer la configuration d'Alembic
 config = context.config
