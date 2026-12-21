@@ -10,7 +10,9 @@ from app.core.exceptions import (
 from app.modules.historique_statuts.models import HistoriqueStatut
 from datetime import datetime
 from app.modules.livreurs.repository import LivreurRepository
-
+from fastapi import UploadFile
+from app.modules.colis.file_service import FileService
+import os
 
 class ColisServiceImpl(ColisService):
 
@@ -120,6 +122,14 @@ class ColisServiceImpl(ColisService):
 
         if transitions.get(statut_actuel) != nouveau_statut:
             raise BusinessRuleException("Transition de statut non autorisée")
+        
+        if (
+            nouveau_statut == StatutColis.LIVRE
+            and not colis.chemin_preuve_livraison
+        ):
+            raise BusinessRuleException(
+                "Une preuve de livraison est obligatoire pour livrer le colis"
+            )
 
         ancien_statut = colis.statut
         updated_colis = self.repository.update(colis, nouveau_statut.value)
@@ -134,3 +144,32 @@ class ColisServiceImpl(ColisService):
         self.repository.db.commit()
         self.repository.db.refresh(updated_colis)
         return ColisMapper.to_response(updated_colis)
+    
+
+    async def ajouter_preuve_livraison(self, colis_id: int, file: UploadFile):
+        colis = self.repository.get_by_id(colis_id)
+        if not colis:
+            raise ResourceNotFoundException("Colis introuvable", 404)
+
+        if colis.statut != StatutColis.EN_TRANSIT.value:
+            raise BusinessRuleException(
+                "La preuve peut être ajoutée uniquement lorsque le colis est EN_TRANSIT"
+            )
+
+        chemin = await FileService.save_file(file)
+        
+        try:
+            colis.chemin_preuve_livraison = chemin
+
+            self.repository.db.commit()
+            self.repository.db.refresh(colis)
+
+        except Exception:
+            self.repository.db.rollback()
+
+            if os.path.exists(chemin):
+                os.remove(chemin)
+
+            raise
+
+        return ColisMapper.to_response(colis)

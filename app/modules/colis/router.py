@@ -1,6 +1,5 @@
 
-from fastapi import APIRouter, Depends
-
+from fastapi import APIRouter, Depends , UploadFile, File
 from app.modules.colis.service_impl import ColisServiceImpl
 from app.modules.colis.dependencies import get_colis_service
 from app.modules.colis.schemas import (
@@ -44,3 +43,11 @@ def assigner_livreur(
     service: ColisServiceImpl = Depends(get_colis_service)
 ):
     return service.assigner_livreur(colis_id, data.livreur_id)
+
+@router.post("/{colis_id}/preuve", response_model=ColisResponse)
+async def ajouter_preuve_livraison(
+    colis_id: int,
+    file: UploadFile = File(...),
+    service: ColisServiceImpl = Depends(get_colis_service)
+):
+    return await service.ajouter_preuve_livraison(colis_id, file)

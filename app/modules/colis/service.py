@@ -25,3 +25,7 @@ class ColisService(ABC):
     @abstractmethod
     def assigner_livreur(self, colis_id: int, livreur_id: int):
         pass
+
+    @abstractmethod
+    async def ajouter_preuve_livraison(self, colis_id: int, file):
+        pass
