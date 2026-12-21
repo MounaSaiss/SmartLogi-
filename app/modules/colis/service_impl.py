@@ -148,6 +148,14 @@ class ColisServiceImpl(ColisService):
 
     async def ajouter_preuve_livraison(self, colis_id: int, file: UploadFile):
         colis = self.repository.get_by_id(colis_id)
+        historique = HistoriqueStatut(
+            colis_id=colis.id,
+            ancien_statut=colis.statut,
+            nouveau_statut=colis.statut,
+            commentaire="Preuve de livraison ajoutée"
+        )
+
+        self.historique_repository.add(historique)
         if not colis:
             raise ResourceNotFoundException("Colis introuvable", 404)
 
