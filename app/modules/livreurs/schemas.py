@@ -1,11 +1,11 @@
-
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class LivreurCreate(BaseModel):
     nom: str
     prenom: str
     telephone: str
+    vehicule: str
     zone_id: int
 
 
@@ -14,7 +14,7 @@ class LivreurResponse(BaseModel):
     nom: str
     prenom: str
     telephone: str
+    vehicule: str
     zone_id: int
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)

@@ -10,4 +10,5 @@ class Livreur(Base):
     nom = Column(String(100), nullable=False)
     prenom = Column(String(100), nullable=False)
     telephone = Column(String(20), nullable=False)
+    vehicule = Column(String(100), nullable=False)
     zone_id = Column(Integer, ForeignKey("zones.id"), nullable=False)
