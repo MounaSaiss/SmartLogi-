@@ -7,6 +7,8 @@ class HistoriqueStatutResponse(BaseModel):
     colis_id: int
     ancien_statut: str
     nouveau_statut: str
+    commentaire: str | None = None
     date_changement: datetime
+    
 
     model_config = ConfigDict(from_attributes=True)

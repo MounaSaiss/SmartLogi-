@@ -58,29 +58,44 @@ class ColisServiceImpl(ColisService):
 
 #LMethode pour affecter un livreur à un colis
     def assigner_livreur(self, colis_id: int, livreur_id: int):
+
         colis = self.repository.get_by_id(colis_id)
 
         if not colis:
             raise ResourceNotFoundException("Colis introuvable", 404)
 
         livreur = self.livreur_repository.get_by_id(livreur_id)
+
         if not livreur:
             raise ResourceNotFoundException("Livreur introuvable", 404)
-        
+
         statuts_autorises = [
             StatutColis.CREE,
             StatutColis.COLLECTE,
             StatutColis.EN_STOCK
         ]
+
         if StatutColis(colis.statut) not in statuts_autorises:
-            raise BusinessRuleException(
-                "Ce colis ne peut plus être affecté"
-            )
+            raise BusinessRuleException("Ce colis ne peut plus être affecté")
+
         if colis.zone_id != livreur.zone_id:
             raise BusinessRuleException(
                 "Le livreur doit appartenir à la même zone que le colis"
             )
+
+        ancien_livreur_id = colis.livreur_id
+
         self.repository.assigner_livreur(colis, livreur_id)
+
+        historique = HistoriqueStatut(
+            colis_id=colis.id,
+            ancien_statut=colis.statut,
+            nouveau_statut=colis.statut,
+            commentaire=f"Livreur {livreur_id} affecté au colis"
+        )
+
+        self.historique_repository.add(historique)
+
         self.repository.db.commit()
         self.repository.db.refresh(colis)
 
