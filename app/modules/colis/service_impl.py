@@ -8,6 +8,7 @@ from app.core.exceptions import (
     BusinessRuleException
 )
 from app.modules.historique_statuts.models import HistoriqueStatut
+from datetime import datetime
 
 
 class ColisServiceImpl(ColisService):
@@ -33,8 +34,22 @@ class ColisServiceImpl(ColisService):
 
         return ColisMapper.to_response(colis)
 
+
+    def generate_reference(self):
+        dernier_colis = self.repository.get_last_colis()
+
+        if dernier_colis:
+            numero = dernier_colis.id + 1
+        else:
+            numero = 1
+
+        annee = datetime.now().year
+        return f"SL-{annee}-{numero:06d}"
+
+
     def create_colis(self, data):
         colis = ColisMapper.to_entity(data)
+        colis.reference = self.generate_reference()
         created_colis = self.repository.create(colis)
         return ColisMapper.to_response(created_colis)
 

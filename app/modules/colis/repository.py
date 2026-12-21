@@ -1,6 +1,5 @@
 
 from sqlalchemy.orm import Session
-from app.modules import colis
 from app.modules.colis.models import Colis
 
 
@@ -27,3 +26,10 @@ class ColisRepository:
         colis.statut = nouveau_statut
         self.db.flush()
         return colis
+    
+    def get_last_colis(self):
+        return (
+            self.db.query(Colis)
+            .order_by(Colis.id.desc())
+            .first()
+        )
