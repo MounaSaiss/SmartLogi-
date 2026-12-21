@@ -9,6 +9,7 @@ from app.core.exceptions import (
 )
 from app.modules.historique_statuts.models import HistoriqueStatut
 from datetime import datetime
+from app.modules.livreurs.repository import LivreurRepository
 
 
 class ColisServiceImpl(ColisService):
@@ -16,10 +17,12 @@ class ColisServiceImpl(ColisService):
     def __init__(
         self,
         repository: ColisRepository,
-        historique_repository
+        historique_repository,
+        livreur_repository: LivreurRepository
     ):
         self.repository = repository
         self.historique_repository = historique_repository
+        self.livreur_repository = livreur_repository
         
         
     def get_all_colis(self):
@@ -52,6 +55,36 @@ class ColisServiceImpl(ColisService):
         colis.reference = self.generate_reference()
         created_colis = self.repository.create(colis)
         return ColisMapper.to_response(created_colis)
+
+#LMethode pour affecter un livreur à un colis
+    def assigner_livreur(self, colis_id: int, livreur_id: int):
+        colis = self.repository.get_by_id(colis_id)
+
+        if not colis:
+            raise ResourceNotFoundException("Colis introuvable", 404)
+
+        livreur = self.livreur_repository.get_by_id(livreur_id)
+        if not livreur:
+            raise ResourceNotFoundException("Livreur introuvable", 404)
+        
+        statuts_autorises = [
+            StatutColis.CREE,
+            StatutColis.COLLECTE,
+            StatutColis.EN_STOCK
+        ]
+        if StatutColis(colis.statut) not in statuts_autorises:
+            raise BusinessRuleException(
+                "Ce colis ne peut plus être affecté"
+            )
+        if colis.zone_id != livreur.zone_id:
+            raise BusinessRuleException(
+                "Le livreur doit appartenir à la même zone que le colis"
+            )
+        self.repository.assigner_livreur(colis, livreur_id)
+        self.repository.db.commit()
+        self.repository.db.refresh(colis)
+
+        return ColisMapper.to_response(colis)
 
 
     def update_statut(self, colis_id: int, nouveau_statut: StatutColis):

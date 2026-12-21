@@ -1,3 +1,4 @@
+from pydantic import BaseModel, Field
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Numeric
 from sqlalchemy.sql import func
 from app.core.base import Base
@@ -32,3 +33,7 @@ class Colis(Base):
     )
     livreur_id = Column(Integer, ForeignKey("livreurs.id"), nullable=True)
     zone_id = Column(Integer, ForeignKey("zones.id"), nullable=False)
+
+
+class ColisAffectation(BaseModel):
+    livreur_id: int = Field(gt=0)

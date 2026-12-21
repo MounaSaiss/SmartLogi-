@@ -33,3 +33,9 @@ class ColisRepository:
             .order_by(Colis.id.desc())
             .first()
         )
+        
+#Affectation d'un livreur à un colis
+    def assigner_livreur(self, colis: Colis, livreur_id: int):
+        colis.livreur_id = livreur_id
+        self.db.flush()
+        return colis

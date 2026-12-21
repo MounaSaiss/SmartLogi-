@@ -6,6 +6,7 @@ from app.modules.colis.dependencies import get_colis_service
 from app.modules.colis.schemas import (
     ColisCreate,
     ColisResponse,
+    ColisAffectation,
     StatutColis
 )
 
@@ -34,3 +35,12 @@ def update_statut(
     service: ColisServiceImpl = Depends(get_colis_service)
 ):
     return service.update_statut(colis_id, nouveau_statut)
+
+
+@router.patch("/{colis_id}/affecter", response_model=ColisResponse)
+def assigner_livreur(
+    colis_id: int,
+    data: ColisAffectation,
+    service: ColisServiceImpl = Depends(get_colis_service)
+):
+    return service.assigner_livreur(colis_id, data.livreur_id)

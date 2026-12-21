@@ -21,3 +21,7 @@ class ColisService(ABC):
     @abstractmethod
     def update_statut(self, colis_id: int, nouveau_statut: StatutColis):
         pass
+    
+    @abstractmethod
+    def assigner_livreur(self, colis_id: int, livreur_id: int):
+        pass

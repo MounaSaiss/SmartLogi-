@@ -48,3 +48,7 @@ class ColisResponse(BaseModel):
     zone_id: int
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class ColisAffectation(BaseModel):
+    livreur_id: int = Field(gt=0)
