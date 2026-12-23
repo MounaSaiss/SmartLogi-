@@ -14,7 +14,7 @@ from app.modules.clients_expediteurs.models import ClientExpediteur
 from app.modules.destinataires.models import Destinataire
 from app.modules.colis.models import Colis
 from app.modules.historique_statuts.models import HistoriqueStatut
-
+from app.modules.users.models import Utilisateur
 
 # Récupérer la configuration d'Alembic
 config = context.config
