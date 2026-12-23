@@ -29,3 +29,7 @@ class ColisService(ABC):
     @abstractmethod
     async def ajouter_preuve_livraison(self, colis_id: int, file):
         pass
+    
+    @abstractmethod
+    def update_colis(self, colis_id: int, data):
+        pass

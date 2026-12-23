@@ -52,3 +52,22 @@ class ColisResponse(BaseModel):
 
 class ColisAffectation(BaseModel):
     livreur_id: int = Field(gt=0)
+    
+    
+
+class ColisUpdate(BaseModel):
+    description: str | None = None
+    poids: Decimal | None = Field(
+        default=None,
+        gt=0,
+        max_digits=10,
+        decimal_places=2
+    )
+    adresse_livraison: str | None = None
+    ville_destination: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=100
+    )
+    destinataire_id: int | None = None
+    zone_id: int | None = None
