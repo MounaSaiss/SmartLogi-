@@ -1,7 +1,8 @@
 
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
+from app.modules.livreurs.models import Livreur
+from app.modules.clients_expediteurs.models import ClientExpediteur
 from sqlalchemy.sql import func
-
 from app.core.base import Base
 
 
